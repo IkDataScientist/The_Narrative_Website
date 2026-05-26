@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Narrative VIP — Private Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Instrument+Serif:ital@0;1&family=Jura:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #111111;
+      --white:  #F8F6F2;
+      --amber:  #E8A020;
+      --dim:    #2a2a28;
+      --muted:  #6b6a67;
+      --faint:  #1c1c1a;
+      --font-head:  'Big Shoulders Display', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-label: 'Jura', sans-serif;
+      --bracket-arm: 44px;
+      --bracket-w:   2px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-label);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--amber); color: var(--black); }
+
+    /* ── VIEWFINDER BRACKETS ─────────────────────────────── */
+    .vf-frame { position: relative; }
+    .vf-bracket {
+      position: absolute;
+      width:  var(--bracket-arm);
+      height: var(--bracket-arm);
+      border-color: var(--amber);
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+    }
+    .vf-bracket.tl { top:0;    left:0;  border-top-width:    var(--bracket-w); border-left-width:   var(--bracket-w); }
+    .vf-bracket.tr { top:0;    right:0; border-top-width:    var(--bracket-w); border-right-width:  var(--bracket-w); }
+    .vf-bracket.bl { bottom:0; left:0;  border-bottom-width: var(--bracket-w); border-left-width:   var(--bracket-w); }
+    .vf-bracket.br { bottom:0; right:0; border-bottom-width: var(--bracket-w); border-right-width:  var(--bracket-w); }
+
+    /* ── TYPE UTILITIES ─────────────────────────────────── */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 0.70rem;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .amber-rule  { display:block; width:100%; height:2px; background:var(--amber); }
+    .rule-thin   { display:block; width:100%; height:1px; background:var(--dim); }
+    .serif-italic { font-family:var(--font-serif); font-style:italic; }
+
+    /* ── BUTTONS ────────────────────────────────────────── */
+    .btn-primary {
+      display:inline-block;
+      font-family:var(--font-label); font-size:0.72rem;
+      letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--black); background:var(--amber);
+      padding:18px 44px; text-decoration:none;
+      transition:opacity .2s;
+    }
+    .btn-primary:hover { opacity:.85; }
+
+    .btn-ghost {
+      display:inline-block;
+      font-family:var(--font-label); font-size:0.72rem;
+      letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--white); border:1px solid var(--dim);
+      padding:18px 44px; text-decoration:none;
+      transition:border-color .2s;
+    }
+    .btn-ghost:hover { border-color:var(--white); }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 48px; height:72px;
+      background:var(--black); border-bottom:1px solid var(--dim);
+    }
+    .nav-brand {
+      font-family:var(--font-head); font-weight:700;
+      font-size:1.15rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--white); text-decoration:none;
+    }
+    .nav-links { display:flex; gap:40px; list-style:none; }
+    .nav-links a {
+      font-family:var(--font-label); font-weight:400;
+      font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:#c8c6c2; text-decoration:none; transition:color .2s;
+    }
+    .nav-links a:hover { color:var(--white); }
+    .nav-cta {
+      color:var(--black) !important; background:var(--amber);
+      padding:10px 22px;
+    }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height:100vh;
+      display:flex; flex-direction:column;
+      justify-content:flex-end; align-items:flex-start;
+      padding:180px 80px 100px;
+      position:relative; overflow:hidden;
+    }
+
+    /* full-canvas bracket */
+    #hero .vf-frame {
+      position:absolute; inset:40px;
+      --bracket-arm:80px; --bracket-w:2px;
+      pointer-events:none;
+    }
+
+    /* horizontal amber rule across the middle of the hero */
+    #hero .hero-midline {
+      position:absolute;
+      top:42%; left:80px; right:80px;
+      height:1px; background:var(--dim);
+    }
+
+    /* crosshair */
+    .crosshair {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:40px; height:40px; opacity:.12; pointer-events:none;
+    }
+    .crosshair::before,.crosshair::after {
+      content:''; position:absolute; background:var(--white);
+    }
+    .crosshair::before { width:1px; height:100%; left:50%; top:0; }
+    .crosshair::after  { height:1px; width:100%; top:50%; left:0; }
+
+    .hero-eyebrow { margin-bottom:28px; }
+
+    .hero-vip {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(12px, 1.4vw, 20px);
+      letter-spacing:0.38em; text-transform:uppercase;
+      color:var(--amber); display:block; margin-bottom:8px;
+    }
+
+    .hero-title {
+      font-family:var(--font-head); font-weight:900;
+      font-size:clamp(72px, 13vw, 190px);
+      letter-spacing:0.02em; text-transform:uppercase;
+      color:var(--white); line-height:0.88;
+      margin-bottom:40px;
+    }
+
+    .hero-sub {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:clamp(20px, 2.4vw, 34px);
+      color:var(--white); max-width:680px;
+      margin-bottom:52px; line-height:1.45;
+    }
+
+    .hero-meta {
+      display:flex; align-items:center; gap:40px; flex-wrap:wrap;
+      margin-bottom:52px;
+    }
+    .meta-item { display:flex; flex-direction:column; gap:4px; }
+    .meta-val {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(24px,2.8vw,38px); color:var(--white); line-height:1;
+    }
+    .meta-key {
+      font-family:var(--font-label); font-size:0.62rem;
+      letter-spacing:0.18em; text-transform:uppercase; color:var(--muted);
+    }
+    .meta-divider { width:1px; height:48px; background:var(--dim); }
+
+    /* top-right availability badge */
+    .availability-badge {
+      position:absolute; top:100px; right:80px;
+      text-align:right;
+    }
+    .badge-num {
+      font-family:var(--font-head); font-weight:900;
+      font-size:clamp(56px, 7vw, 100px); color:var(--amber);
+      line-height:1; display:block;
+    }
+    .badge-label {
+      font-family:var(--font-label); font-size:0.62rem;
+      letter-spacing:0.18em; text-transform:uppercase; color:var(--muted);
+    }
+
+    /* ── SECTIONS ───────────────────────────────────────── */
+    .section-wrap {
+      max-width:1280px; margin:0 auto;
+      padding:120px 80px;
+    }
+    .section-wrap.full-bleed { max-width:none; }
+
+    .section-header {
+      display:flex; align-items:center; gap:24px; margin-bottom:80px;
+    }
+    .section-number {
+      font-family:var(--font-label); font-size:0.64rem;
+      letter-spacing:0.22em; color:var(--amber);
+    }
+    .section-title {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(40px,5.5vw,82px);
+      letter-spacing:0.04em; text-transform:uppercase; line-height:0.92;
+    }
+
+    /* ── THE EXPERIENCE ─────────────────────────────────── */
+    #experience { border-top:1px solid var(--dim); }
+
+    .experience-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start;
+    }
+
+    .exp-statement {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:clamp(24px,3vw,42px); color:var(--white);
+      line-height:1.35; margin-bottom:40px;
+    }
+
+    .exp-body p {
+      font-family:var(--font-label); font-size:0.9rem;
+      color:#a09e9a; line-height:1.95; margin-bottom:22px;
+    }
+    .exp-body p strong { color:var(--white); font-weight:400; }
+
+    /* ── 90-DAY STRUCTURE ───────────────────────────────── */
+    #structure { background:var(--faint); max-width:none; }
+
+    .phases {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:2px; margin-top:80px;
+    }
+
+    .phase-card {
+      background:var(--black); padding:56px 44px;
+      position:relative; border-top:2px solid var(--dim);
+      transition:border-color .3s;
+      --bracket-arm:22px; --bracket-w:1px;
+    }
+    .phase-card:hover { border-color:var(--amber); }
+
+    .phase-label {
+      font-family:var(--font-label); font-size:0.60rem;
+      letter-spacing:0.22em; text-transform:uppercase;
+      color:var(--amber); margin-bottom:20px;
+    }
+    .phase-name {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(26px,3vw,40px);
+      letter-spacing:0.04em; text-transform:uppercase;
+      color:var(--white); line-height:1; margin-bottom:6px;
+    }
+    .phase-sub {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:0.95rem; color:var(--muted); margin-bottom:32px;
+    }
+    .phase-list {
+      list-style:none; display:flex; flex-direction:column; gap:14px;
+    }
+    .phase-list li {
+      font-family:var(--font-label); font-size:0.82rem;
+      color:#a09e9a; padding-left:20px; position:relative; line-height:1.6;
+    }
+    .phase-list li::before { content:'—'; position:absolute; left:0; color:var(--amber); }
+
+    /* ── WHAT'S INCLUDED ────────────────────────────────── */
+    #included { border-top:1px solid var(--dim); }
+
+    .included-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:2px; margin-top:80px;
+    }
+
+    .include-card {
+      padding:44px 36px; background:var(--faint);
+      position:relative;
+      --bracket-arm:20px; --bracket-w:1px;
+      transition:background .3s;
+    }
+    .include-card:hover { background:#181816; }
+
+    .include-icon {
+      font-family:var(--font-head); font-weight:700;
+      font-size:2.4rem; color:var(--amber);
+      line-height:1; margin-bottom:20px; display:block;
+    }
+    .include-title {
+      font-family:var(--font-head); font-weight:700;
+      font-size:1rem; letter-spacing:0.06em; text-transform:uppercase;
+      color:var(--white); margin-bottom:10px;
+    }
+    .include-desc {
+      font-family:var(--font-label); font-size:0.82rem;
+      color:var(--muted); line-height:1.75;
+    }
+
+    /* ── WHO IT'S FOR ───────────────────────────────────── */
+    #for { background:var(--faint); max-width:none; }
+
+    .for-grid {
+      display:grid; grid-template-columns:repeat(2,1fr);
+      gap:2px; margin-top:80px;
+    }
+
+    .for-card {
+      background:var(--black); padding:52px 44px;
+      display:flex; gap:32px; align-items:flex-start;
+      border-left:2px solid var(--dim); transition:border-color .3s;
+    }
+    .for-card:hover { border-color:var(--amber); }
+
+    .for-num {
+      font-family:var(--font-head); font-weight:900;
+      font-size:3.5rem; color:var(--dim); line-height:1;
+      flex-shrink:0; transition:color .3s;
+    }
+    .for-card:hover .for-num { color:var(--amber); }
+
+    .for-content {}
+    .for-title {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(20px,2.2vw,28px); letter-spacing:0.04em;
+      text-transform:uppercase; color:var(--white);
+      margin-bottom:10px; line-height:1.1;
+    }
+    .for-desc {
+      font-family:var(--font-label); font-size:0.84rem;
+      color:var(--muted); line-height:1.8;
+    }
+
+    /* ── INVESTMENT ─────────────────────────────────────── */
+    #investment { border-top:1px solid var(--dim); }
+
+    .investment-inner {
+      display:grid; grid-template-columns:1.2fr 1fr; gap:100px; align-items:start;
+    }
+
+    .inv-left .inv-statement {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:clamp(22px, 2.8vw, 38px); color:var(--white);
+      line-height:1.4; margin-bottom:36px;
+    }
+    .inv-left p {
+      font-family:var(--font-label); font-size:0.88rem;
+      color:#a09e9a; line-height:1.9; margin-bottom:20px;
+    }
+    .inv-left p strong { color:var(--white); font-weight:400; }
+
+    .inv-card {
+      background:var(--faint); padding:56px 48px;
+      position:relative;
+      --bracket-arm:32px; --bracket-w:2px;
+    }
+
+    .inv-eyebrow {
+      font-family:var(--font-label); font-size:0.60rem;
+      letter-spacing:0.22em; text-transform:uppercase;
+      color:var(--amber); margin-bottom:24px;
+    }
+
+    .inv-title {
+      font-family:var(--font-head); font-weight:700;
+      font-size:clamp(22px,2.8vw,36px); letter-spacing:0.06em;
+      text-transform:uppercase; color:var(--white); margin-bottom:4px;
+    }
+
+    .inv-subtitle {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:0.9rem; color:var(--muted); margin-bottom:36px;
+    }
+
+    .inv-price-block { margin-bottom:32px; }
+    .inv-price {
+      font-family:var(--font-head); font-weight:900;
+      font-size:clamp(44px,5vw,68px); color:var(--white);
+      line-height:1; display:block;
+    }
+    .inv-price-note {
+      font-family:var(--font-label); font-size:0.70rem;
+      color:var(--muted); letter-spacing:0.1em; margin-top:6px;
+    }
+
+    .inv-options {
+      display:flex; flex-direction:column; gap:14px; margin-bottom:36px;
+    }
+    .inv-option {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:14px 0; border-bottom:1px solid var(--dim);
+    }
+    .inv-option-label {
+      font-family:var(--font-label); font-size:0.72rem;
+      letter-spacing:0.1em; color:#a09e9a;
+    }
+    .inv-option-val {
+      font-family:var(--font-label); font-size:0.76rem;
+      color:var(--white); letter-spacing:0.06em;
+    }
+
+    .inv-spots {
+      font-family:var(--font-label); font-size:0.64rem;
+      letter-spacing:0.16em; text-transform:uppercase;
+      color:var(--amber); margin-bottom:28px;
+      padding:10px 0; border-top:1px solid var(--dim);
+    }
+
+    /* ── APPLICATION ────────────────────────────────────── */
+    #application { background:var(--faint); max-width:none; }
+
+    #application .inner {
+      max-width:1280px; margin:0 auto; padding:120px 80px;
+    }
+
+    .app-grid {
+      display:grid; grid-template-columns:1fr 1.2fr; gap:100px; align-items:start;
+    }
+
+    .app-left .app-statement {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:clamp(24px,3vw,44px); color:var(--white);
+      line-height:1.35; margin-bottom:36px;
+    }
+    .app-left p {
+      font-family:var(--font-label); font-size:0.88rem;
+      color:#a09e9a; line-height:1.9; margin-bottom:20px;
+    }
+    .app-left p strong { color:var(--white); font-weight:400; }
+
+    .app-checklist {
+      list-style:none; display:flex; flex-direction:column; gap:16px;
+      margin-top:40px;
+    }
+    .app-checklist li {
+      font-family:var(--font-label); font-size:0.82rem;
+      color:#a09e9a; padding-left:22px; position:relative; line-height:1.6;
+    }
+    .app-checklist li::before { content:'✦'; position:absolute; left:0; color:var(--amber); font-size:0.6rem; top:2px; }
+
+    .app-form {
+      background:var(--black); padding:56px 52px;
+      position:relative; --bracket-arm:32px; --bracket-w:2px;
+      display:flex; flex-direction:column; gap:32px;
+    }
+
+    .form-group { display:flex; flex-direction:column; gap:8px; }
+    .form-label {
+      font-family:var(--font-label); font-size:0.62rem;
+      letter-spacing:0.20em; text-transform:uppercase; color:var(--amber);
+    }
+    .form-input, .form-textarea {
+      background:transparent; border:none; border-bottom:1px solid var(--dim);
+      color:var(--white); font-family:var(--font-label); font-weight:300;
+      font-size:0.9rem; padding:12px 0; outline:none; transition:border-color .2s;
+      width:100%;
+    }
+    .form-input:focus, .form-textarea:focus { border-color:var(--amber); }
+    .form-input::placeholder, .form-textarea::placeholder { color:var(--muted); }
+    .form-textarea { resize:vertical; min-height:100px; line-height:1.7; }
+
+    .form-divider { height:1px; background:var(--dim); }
+
+    .form-note {
+      font-family:var(--font-label); font-size:0.64rem;
+      color:var(--muted); letter-spacing:0.06em; line-height:1.7;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    .footer-amber-line { display:block; width:100%; height:2px; background:var(--amber); }
+
+    footer {
+      max-width:1280px; margin:0 auto; padding:64px 80px;
+      display:grid; grid-template-columns:1fr auto 1fr;
+      align-items:center; gap:40px;
+    }
+    .footer-brand { display:flex; flex-direction:column; gap:10px; }
+    .footer-mark {
+      font-family:var(--font-head); font-weight:700;
+      font-size:2.2rem; letter-spacing:0.12em; color:var(--white);
+      display:flex; align-items:center; gap:4px;
+    }
+    .footer-mark .dot { color:var(--amber); font-size:1rem; }
+    .footer-tagline {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:0.9rem; color:var(--muted);
+    }
+    .footer-nav { display:flex; flex-direction:column; align-items:center; gap:16px; list-style:none; }
+    .footer-nav a {
+      font-family:var(--font-label); font-size:0.68rem;
+      letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--muted); text-decoration:none; transition:color .2s;
+    }
+    .footer-nav a:hover { color:var(--white); }
+    .footer-right { text-align:right; display:flex; flex-direction:column; gap:12px; }
+    .footer-social { display:flex; gap:20px; justify-content:flex-end; list-style:none; }
+    .footer-social a {
+      font-family:var(--font-label); font-size:0.68rem;
+      letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--muted); text-decoration:none; transition:color .2s;
+    }
+    .footer-social a:hover { color:var(--amber); }
+    .footer-copy { font-family:var(--font-label); font-size:0.62rem; letter-spacing:0.1em; color:#3a3937; }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width:1000px) {
+      .section-wrap { padding:80px 40px; }
+      #hero { padding:140px 40px 80px; }
+      .availability-badge { top:100px; right:40px; }
+      .experience-grid, .investment-inner, .app-grid { grid-template-columns:1fr; gap:56px; }
+      .phases, .included-grid { grid-template-columns:1fr; }
+      .for-grid { grid-template-columns:1fr; }
+      footer { grid-template-columns:1fr; text-align:center; }
+      .footer-social, .footer-right { justify-content:center; text-align:center; }
+      nav { padding:0 28px; }
+      .nav-links { display:none; }
+    }
+
+    /* ── LIGHT PAGE VARIANT ─────────────────────────────── */
+    .page-light {
+      background: var(--white) !important;
+      color: var(--black);
+    }
+
+    .page-light .section-title { color: var(--black); }
+
+    .page-light .hero-title,
+    .page-light .hero-sub { color: var(--black); }
+    .page-light .meta-val { color: var(--black); }
+    .page-light .meta-key { color: #7a7875; }
+    .page-light .meta-divider { background: #c8c5c0; }
+    .page-light .hero-midline { background: #c8c5c0; }
+    .page-light .crosshair::before,
+    .page-light .crosshair::after { background: var(--black); }
+
+    .page-light .btn-ghost { color: var(--black); border-color: #c8c5c0; }
+    .page-light .btn-ghost:hover { border-color: var(--black); }
+
+    .page-light .app-statement { color: var(--black); }
+    .page-light .app-left p { color: #5a5a56; }
+    .page-light .app-left p strong { color: var(--black); }
+    .page-light .app-checklist li { color: #5a5a56; }
+
+    .page-light .rule-thin { background: #c8c5c0; }
+
+    /* ── NAV DOODLE HOVER ───────────────────────────────── */
+    .nav-doodle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% + 24px);
+      height: calc(100% + 20px);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .nav-doodle path {
+      fill: none;
+      stroke: var(--amber);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-links a:hover .nav-doodle path { stroke-dashoffset: 0; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ───────────────────────────────────────────── -->
+  <nav>
+    <a href="website-template.html" class="nav-brand">The Narrative</a>
+    <ul class="nav-links">
+      <li><a href="website-template.html#method">Method</a></li>
+      <li><a href="website-template.html#offers">Courses</a></li>
+      <li><a href="website-template.html#about">About</a></li>
+      <li><a href="#application" class="nav-cta">Apply Now</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section id="hero" class="full-bleed page-light">
+    <div class="vf-frame" aria-hidden="true"></div>
+    <div class="hero-midline" aria-hidden="true"></div>
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div class="availability-badge reveal">
+      <span class="badge-num">2</span>
+      <span class="badge-label">Spots Available</span>
+    </div>
+
+    <p class="label" style="margin-bottom:16px;">The Narrative</p>
+    <span class="hero-vip">Private Coaching · 90 Days</span>
+    <h1 class="hero-title">VIP</h1>
+
+    <p class="hero-sub">
+      For those who are ready to tell their story at the highest level —
+      and want a filmmaker in their corner to help them do it.
+    </p>
+
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-val">90</span>
+        <span class="meta-key">Days</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-val">6</span>
+        <span class="meta-key">Private Sessions</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-val">2–3</span>
+        <span class="meta-key">Spots at a Time</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-val">R90K</span>
+        <span class="meta-key">Investment</span>
+      </div>
+    </div>
+
+    <a href="#application" class="btn-primary">Apply for a Spot</a>
+  </section>
+
+
+  <!-- ── THE EXPERIENCE ────────────────────────────────── -->
+  <section id="experience">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <span class="section-number">01</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">Not a Course.<br>A Direction.</h2>
+      </div>
+
+      <div class="experience-grid">
+        <div class="reveal">
+          <p class="exp-statement">
+            "Every great performance needs a great director. The Narrative VIP is not
+            education — it's a creative partnership built around your story, your brand,
+            and the impact you want to have."
+          </p>
+          <span class="amber-rule" style="max-width:80px;"></span>
+        </div>
+
+        <div class="exp-body reveal">
+          <p>
+            A course gives you frameworks. A director gives you a <strong>point of view</strong>.
+            The Narrative VIP is a 90-day private engagement where I work alongside you —
+            not to hand you a curriculum, but to look at your story through a filmmaker's
+            eyes and help you tell it in a way that moves people.
+          </p>
+          <p>
+            We'll work on your <strong>brand narrative</strong>, your <strong>on-camera
+            presence</strong>, the way you <strong>structure content</strong> across platforms,
+            and the deeper question every great filmmaker starts with: what do you actually
+            want your audience to feel?
+          </p>
+          <p>
+            This is for people who are serious. Who have something real to say and need
+            the craft, the accountability, and the outside eye to say it well. Two to three
+            clients at a time. <strong>That's it.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 90-DAY STRUCTURE ───────────────────────────────── -->
+  <section id="structure" class="full-bleed page-light">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <span class="section-number">02</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">The 90-Day<br>Structure</h2>
+      </div>
+
+      <div class="phases">
+
+        <div class="phase-card vf-frame reveal">
+          <p class="phase-label">Phase One · Weeks 1–4</p>
+          <h3 class="phase-name">The Audit</h3>
+          <p class="phase-sub">Finding the story worth telling</p>
+          <ul class="phase-list">
+            <li>Full brand story audit — what you're saying vs. what you mean</li>
+            <li>Positioning and voice definition</li>
+            <li>On-camera baseline assessment</li>
+            <li>Content and platform audit</li>
+            <li>90-day narrative direction set</li>
+          </ul>
+        </div>
+
+        <div class="phase-card vf-frame reveal">
+          <p class="phase-label">Phase Two · Weeks 5–10</p>
+          <h3 class="phase-name">The Build</h3>
+          <p class="phase-sub">Putting it on screen</p>
+          <ul class="phase-list">
+            <li>Weekly content script and structure review</li>
+            <li>On-camera coaching — authenticity and presence</li>
+            <li>Cinematic framing and filming guidance</li>
+            <li>WhatsApp async support between sessions</li>
+            <li>Real-time feedback on published content</li>
+          </ul>
+        </div>
+
+        <div class="phase-card vf-frame reveal">
+          <p class="phase-label">Phase Three · Weeks 11–12</p>
+          <h3 class="phase-name">The Release</h3>
+          <p class="phase-sub">Locking in the system</p>
+          <ul class="phase-list">
+            <li>90-day performance review and key learnings</li>
+            <li>Final brand narrative document</li>
+            <li>Long-term content direction and strategy</li>
+            <li>Optional: planning the next 90 days together</li>
+            <li>Graduation into The Narrative Community</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── WHAT'S INCLUDED ───────────────────────────────── -->
+  <section id="included">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <span class="section-number">03</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">What's<br>Included</h2>
+      </div>
+
+      <div class="included-grid">
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">06</span>
+          <h4 class="include-title">Private Sessions</h4>
+          <p class="include-desc">Six 60-minute private coaching sessions over 90 days. Bi-weekly. Deep, focused, and built entirely around your work.</p>
+        </div>
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">◎</span>
+          <h4 class="include-title">Brand Story Audit</h4>
+          <p class="include-desc">A full forensic review of how you're currently showing up — your messaging, positioning, and the gap between what you're saying and what people are hearing.</p>
+        </div>
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">▶</span>
+          <h4 class="include-title">On-Camera Coaching</h4>
+          <p class="include-desc">The filmmaker's approach to authentic presence. How to be yourself on camera — not a performed version of yourself. The skill that changes everything.</p>
+        </div>
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">✦</span>
+          <h4 class="include-title">Script & Content Review</h4>
+          <p class="include-desc">Ongoing review of your scripts, post ideas, and content before it goes live. A filmmaker's eye on every piece of work for 90 days.</p>
+        </div>
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">◌</span>
+          <h4 class="include-title">WhatsApp Access</h4>
+          <p class="include-desc">Direct async support between sessions. Send a script, a rough idea, a question — and get a response within 24 hours, every week day.</p>
+        </div>
+
+        <div class="include-card vf-frame reveal">
+          <span class="include-icon">+</span>
+          <h4 class="include-title">On-Location Day</h4>
+          <p class="include-desc">Optional add-on. One full day on location anywhere in South Africa — filming content together, direction, and creating a bank of cinematic material. R15,000 additional.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── WHO IT'S FOR ──────────────────────────────────── -->
+  <section id="for" class="full-bleed page-light">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <span class="section-number">04</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">Who This<br>Is For</h2>
+      </div>
+
+      <div class="for-grid">
+
+        <div class="for-card reveal">
+          <span class="for-num">01</span>
+          <div class="for-content">
+            <h4 class="for-title">Entrepreneurs &amp; Founders</h4>
+            <p class="for-desc">You're building something real and you know your personal brand should be part of it. You've been putting off showing up online because you don't know how to say what you actually mean. The Narrative VIP changes that.</p>
+          </div>
+        </div>
+
+        <div class="for-card reveal">
+          <span class="for-num">02</span>
+          <div class="for-content">
+            <h4 class="for-title">Brand &amp; Marketing Leaders</h4>
+            <p class="for-desc">Your brand has a story. It's just being told badly — or not at all. You need a filmmaker's perspective on your narrative, not another marketing workshop. Bring this to your team or yourself.</p>
+          </div>
+        </div>
+
+        <div class="for-card reveal">
+          <span class="for-num">03</span>
+          <div class="for-content">
+            <h4 class="for-title">Professionals Building Thought Leadership</h4>
+            <p class="for-desc">LinkedIn is full of professionals who have expertise and nothing interesting to say. You want to build genuine authority — content that reflects the depth of your knowledge and the clarity of your point of view.</p>
+          </div>
+        </div>
+
+        <div class="for-card reveal">
+          <span class="for-num">04</span>
+          <div class="for-content">
+            <h4 class="for-title">Creators Ready to Go Deeper</h4>
+            <p class="for-desc">You've built an audience but you know your storytelling isn't where it needs to be. You want to go from content creator to genuine filmmaker — someone whose work people feel, not just scroll past.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── INVESTMENT ────────────────────────────────────── -->
+  <section id="investment">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <span class="section-number">05</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">The<br>Investment</h2>
+      </div>
+
+      <div class="investment-inner">
+        <div class="inv-left reveal">
+          <p class="inv-statement">
+            "This is not the most affordable way to learn storytelling. It is the most
+            direct, personalised, and transformative."
+          </p>
+
+          <p>
+            The Narrative VIP is a <strong>premium private engagement</strong>. It is
+            priced to reflect the depth of access, the filmmaker's expertise, and the
+            real results that come from 90 days of focused, bespoke direction.
+          </p>
+          <p>
+            For SA-based corporate clients and businesses, this engagement may also
+            qualify as a <strong>staff training and development expense</strong> — speak
+            to your accountant about B-BBEE training provisions and SARS deductions.
+          </p>
+          <p>
+            International clients are billed in <strong>USD</strong>. Pricing reflects
+            the same scope at the prevailing exchange rate — you're getting world-class
+            filmmaker coaching at a significant value relative to comparable international
+            programmes.
+          </p>
+          <p>
+            Payment plans are available. <strong>Apply first</strong> — we'll discuss
+            the right structure for your situation during our discovery call.
+          </p>
+        </div>
+
+        <div class="inv-card vf-frame reveal">
+          <p class="inv-eyebrow">The Narrative VIP · 90 Days</p>
+          <h3 class="inv-title">Private Coaching</h3>
+          <p class="inv-subtitle">Full 90-day engagement</p>
+
+          <div class="inv-price-block">
+            <span class="inv-price">R90,000</span>
+            <p class="inv-price-note">~$4,865 USD · International billing available</p>
+          </div>
+
+          <div class="inv-options">
+            <div class="inv-option">
+              <span class="inv-option-label">Payment plan</span>
+              <span class="inv-option-val">3 × R32,000</span>
+            </div>
+            <div class="inv-option">
+              <span class="inv-option-label">On-location day (add-on)</span>
+              <span class="inv-option-val">+ R15,000</span>
+            </div>
+            <div class="inv-option">
+              <span class="inv-option-label">Introductory rate (2 spots)</span>
+              <span class="inv-option-val">R60,000</span>
+            </div>
+            <div class="inv-option">
+              <span class="inv-option-label">International</span>
+              <span class="inv-option-val">$5,000–$8,000 USD</span>
+            </div>
+          </div>
+
+          <p class="inv-spots">✦ &nbsp; 2 of 3 spots currently available</p>
+
+          <a href="#application" class="btn-primary" style="display:block; text-align:center;">
+            Apply for a Spot
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── APPLICATION ───────────────────────────────────── -->
+  <section id="application" class="full-bleed page-light">
+    <div class="inner">
+      <div class="section-header reveal">
+        <span class="section-number">06</span>
+        <span class="amber-rule" style="max-width:60px;"></span>
+        <h2 class="section-title">Apply for<br>a Spot</h2>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-left reveal">
+          <p class="app-statement">
+            "This is not a checkout. It's a conversation. Tell me about your story —
+            and we'll figure out together if this is the right fit."
+          </p>
+
+          <p>
+            Every VIP engagement starts with a discovery call. Fill in the application
+            below and I'll review it personally. If it looks like a strong fit, I'll
+            reach out within <strong>48 hours</strong> to schedule a free 30-minute
+            call — no pressure, no pitch.
+          </p>
+          <p>
+            The call is for both of us to decide. I take on 2–3 clients at a time
+            and I'm selective about who I work with. <strong>Not because I'm precious
+            about it</strong> — because the work requires real commitment from both sides,
+            and I only want to take on clients I know I can get results for.
+          </p>
+
+          <ul class="app-checklist">
+            <li>Application reviewed within 48 hours</li>
+            <li>Free 30-minute discovery call if selected</li>
+            <li>No commitment required until after the call</li>
+            <li>Payment plan available — discuss on the call</li>
+            <li>SA and international clients welcome</li>
+          </ul>
+        </div>
+
+        <div class="app-form vf-frame reveal">
+          <p class="label" style="font-size:0.60rem; letter-spacing:0.22em;">
+            Application · The Narrative VIP
+          </p>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="Your name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="your@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number</label>
+            <input class="form-input" type="tel" placeholder="+27 __ ___ ____" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">What do you do / what are you building?</label>
+            <textarea class="form-textarea" placeholder="Tell me about your work, your brand, or your business..." rows="3"></textarea>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="form-group">
+            <label class="form-label">What's your biggest storytelling challenge right now?</label>
+            <textarea class="form-textarea" placeholder="What's not working? What feels unclear? What do you wish you could say better?" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Why do you want to work together?</label>
+            <textarea class="form-textarea" placeholder="What is it about The Narrative approach that feels right for you?" rows="3"></textarea>
+          </div>
+
+          <a href="#" class="btn-primary" style="text-align:center;">
+            Submit Application
+          </a>
+
+          <p class="form-note">
+            All applications are read personally. You'll hear back within 48 hours.
+            Submitting an application does not create any financial commitment.
+            Tell it like a film. ✦
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <span class="footer-amber-line"></span>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-mark">T <span class="dot">·</span> N</div>
+      <p class="footer-tagline">Tell it like a film.</p>
+      <p class="footer-copy" style="margin-top:4px;">South Africa · 2026</p>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="website-template.html">Home</a></li>
+      <li><a href="website-template.html#method">Method</a></li>
+      <li><a href="website-template.html#offers">Courses</a></li>
+      <li><a href="#application">Apply</a></li>
+    </ul>
+
+    <div class="footer-right">
+      <ul class="footer-social">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 The Narrative. All rights reserved.</p>
+      <p class="footer-copy" style="color:var(--amber); margin-top:2px;">Private Coaching · South Africa</p>
+    </div>
+  </footer>
+
+
+  <!-- ── JAVASCRIPT ─────────────────────────────────────── -->
+  <script>
+    // Nav doodle hover circles
+    document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(link => {
+      link.style.position = 'relative';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'nav-doodle');
+      svg.setAttribute('viewBox', '0 0 100 40');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M7,21 C5,7 20,1 50,1 C80,1 96,8 95,20 C97,33 79,39 50,39 C19,39 3,31 7,21');
+      path.setAttribute('pathLength', '1');
+      svg.appendChild(path);
+      link.appendChild(svg);
+    });
+
+    // Inject viewfinder brackets
+    document.querySelectorAll('.vf-frame').forEach(el => {
+      ['tl','tr','bl','br'].forEach(pos => {
+        const s = document.createElement('span');
+        s.className = `vf-bracket ${pos}`;
+        s.setAttribute('aria-hidden','true');
+        el.appendChild(s);
+      });
+    });
+
+    // Scroll reveal with stagger
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 90);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
